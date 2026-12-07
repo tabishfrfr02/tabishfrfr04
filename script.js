@@ -206,3 +206,12 @@ if (canvas) {
   }
   draw();
 }
+document.querySelectorAll('.project-card').forEach(card => {
+  const video = card.querySelector('video');
+  const source = card.querySelector('source');
+  if (!video || !source) return;
+  const markEmpty = () => card.classList.add('is-empty');
+  source.addEventListener('error', markEmpty);
+  video.addEventListener('loadedmetadata', () => card.classList.remove('is-empty'));
+  if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) markEmpty();
+});

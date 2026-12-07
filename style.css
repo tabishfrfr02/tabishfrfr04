@@ -433,3 +433,24 @@ p{margin:0 0 1em;}
   .footer-right{justify-content:flex-start;}
   .footer-links{text-align:left;}
 }
+/* Add at the bottom of style.css */
+
+/* Client panel (sits in the 3rd grid slot, styled like .stat-frame) */
+.client-panel{
+  position:relative; align-self:center;
+  border:1px solid var(--line); background:var(--panel); padding:32px; border-radius:var(--radius);
+}
+.client-panel .stat-head{margin-bottom:16px;}
+.client-panel p{color:var(--text-dim); margin-bottom:24px;}
+
+/* Placeholder for a card whose video file hasn't been uploaded yet */
+.project-card.is-empty .pc-media{
+  aspect-ratio:9/16; display:flex; align-items:center; justify-content:center;
+  background:var(--panel); border-style:dashed;
+}
+.project-card.is-empty .pc-media::after{
+  content:"VIDEO COMING SOON";
+  font-family:var(--ff-mono); font-size:12px; letter-spacing:0.15em; color:var(--text-faint);
+}
+.project-card.is-empty .pc-play,
+.project-card.is-empty video{display:none;}
